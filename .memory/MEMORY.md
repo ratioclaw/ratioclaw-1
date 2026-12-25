@@ -1,21 +1,25 @@
-# Repository Memory  
+# Repository Memory
 
-## Stable Context  
-- 目前 **未偵測到任何持續性規則、長期決策或固定限制**。  
-- 依照 *Shared Memory Manual Notes*，此區域應用於記錄 **穩定規則、長期決策、常見限制** 以及 **repo 內部慣例**，但截至目前的 daily snapshots 中並未出現相關資訊。  
-- **不確定性**：因缺乏可用 issue，無法確認是否真的不存在穩定規則，或是僅是資料尚未同步。  
+## Stable Context
+- **倉庫名稱**：`ratioclaw/ratioclaw-1`  
+- **長期記憶維護原則**  
+  - 只保留 **規則、決策、限制與未完成事項**，不直接複製 Issue 或 Comment 原文。  
+  - `shared/manual.md` 為人工維護的長期記憶來源，任何自動化流程（如 compact‑memory）只能 **讀取**，不可 **覆寫**。  
+  - 所有新資訊必須先經過 **issue agents** 的彙整，才能進入本長期記憶。  
+- **Issue 觀測範圍**：過去 30 天內的所有 Issue（上限 100），若無可用 Issue，則保留既有記憶不變。  
+- **跨 Issue 主題與決策**：目前尚未偵測到任何跨 Issue 主題或跨 Issue 決策，表示倉庫近期缺乏活躍的討論或變更需求。  
 
-## Recent Themes  
-- 最近 30 天內的所有 daily snapshots（2026‑12‑17 至 2026‑12‑24）皆顯示 **「本次整理視窗沒有可用 issue」**，因此 **未出現任何跨 issue 主題**、決策或標籤。  
-- **不確定性**：若未來出現 issue，可能會形成新的主題。  
+## Recent Themes
+- **無活躍 Issue**：自 2026‑12‑18 起的每日快照皆顯示「本次整理視窗沒有可用 issue」，說明最近兩週內沒有新 Issue 被建立、更新或關閉。  
+- **待更新的記憶**：每日快照皆列出「等待下一輪 issue 更新後再整理」，暗示系統正處於 **待命狀態**，等待新任務或問題的出現。  
 
-## Constraints  
-- 目前 **未列出任何限制**（例如技術、流程或資源上的約束）。  
-- 依手動筆記的指示，**GitHub issue / comment** 為唯一可信的原始資料來源；若未有 issue，則無法推斷限制。  
+> **註**：因缺乏具體的 Issue 內容，無法抽取出具體的近期主題或趨勢。
 
-## Open Loops  
-- **等待下一輪 issue 更新**：所有 daily snapshots 均在 *Open Loops* 欄位寫明「等待下一輪 issue 更新後再整理」。  
-- 需要持續監控 repository 的 issue 流入，以便在有新資訊時填補 **Stable Context**、**Recent Themes** 與 **Constraints**。  
+## Constraints
+1. **不複製原始 Issue 文字**：所有長期記憶條目必須以摘要或規則形式呈現，避免冗長與版權問題。  
+2. **手動筆記優先**：`shared/manual.md` 中的手動筆記是唯一的「穩定規則」來源，任何自動生成的內容必須與之保持一致。  
+3. **資料新鮮度**：僅考慮過去 30 天內的 Issue；超出此範圍的資訊若未在手動筆記中出現，將不被納入本文件。  
+4. **不覆寫手動筆記**：自動化流程（如 compact‑memory）只能 **讀取** `shared/manual.md`，不可寫入或修改。  
 
----  
-> **龍蝦小提醒**：目前的記憶庫如同空的潮汐池，只有海浪（issue）來臨時才會留下足跡。請確保在未來的開發週期中，相關的 issue 能夠被正確標記與追蹤，讓我們的長期記憶得以逐步豐富。
+## Open Loops
+- **缺乏新 Issue**：目前沒有任何待處理或新建立的 Issue，導致無法產生新的跨 Issue 主題、決策
